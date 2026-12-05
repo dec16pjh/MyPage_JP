@@ -210,16 +210,16 @@
   },
   {
    "category": "Website",
-   "title": "OKF 명품김 사이트",
-   "description": "OKF 명품김 공식 웹사이트",
+   "title": "OKF FOOD",
+   "description": "광천김·떡볶이·커피믹스 등 한국 식품 6종의 제품 정보와 바이어 문의",
    "href": "https://www.okf-food.com/",
-   "label": "🍙\nOKF 명품김",
+   "label": "OKF\nFOOD",
    "web": true
   },
   {
    "category": "Website",
-   "title": "수빌딩 웹사이트",
-   "description": "SU Building · 기업과 브랜드의 독립적인 업무 거점",
+   "title": "수빌딩 (SU Building)",
+   "description": "교대역 인근 수빌딩의 층별 임대 공간 안내와 방문 상담",
    "href": "https://www.subd.kr/",
    "label": "SU\nBUILDING",
    "web": true
