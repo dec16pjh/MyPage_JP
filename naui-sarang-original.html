@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>나의 사랑하는 생활 · 원문 보기</title>
+<link rel="icon" href="favicon.ico?v=2" sizes="any">
+<style>
+  :root{
+    --bg:#08080b;
+    --card:#151319;
+    --ink:#f4f2ec;
+    --ink-soft:#9c98a8;
+    --line:rgba(255,255,255,0.08);
+    --pub:#4dd0c8;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:64px 24px 90px;}
+
+  .back-row{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:34px;}
+  .back{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:13px;font-weight:700;color:var(--ink-soft);
+    text-decoration:none;
+  }
+  .back:hover{color:var(--ink);}
+
+  header.hero{margin-bottom:52px;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:800;letter-spacing:.22em;
+    color:var(--pub);text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  h1{font-size:clamp(30px,5vw,42px);margin:0 0 14px;font-weight:900;letter-spacing:-0.02em;}
+  .sub{font-size:14.5px;color:var(--ink-soft);line-height:1.7;max-width:600px;}
+
+  .books{display:flex;flex-direction:column;gap:22px;margin-top:10px;}
+  .book{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:26px 26px 24px;
+  }
+  .book-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;margin-bottom:14px;}
+  .book-main{display:flex;gap:16px;flex:1;min-width:240px;}
+  .cover{
+    flex-shrink:0;width:72px;height:104px;object-fit:cover;border-radius:6px;
+    box-shadow:0 8px 20px -6px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.08);
+  }
+  .book h2{margin:0 0 6px;font-size:19px;font-weight:800;letter-spacing:-0.01em;}
+  .book .desc{font-size:13px;color:var(--ink-soft);line-height:1.6;max-width:480px;}
+  .badge{
+    flex-shrink:0;font-size:11px;font-weight:800;letter-spacing:.03em;
+    color:var(--pub);background:color-mix(in srgb, var(--pub) 16%, transparent);
+    padding:4px 10px;border-radius:999px;white-space:nowrap;
+  }
+
+  .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;}
+  .lnk{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:12.5px;font-weight:700;color:var(--ink);
+    background:rgba(255,255,255,0.06);border:1px solid var(--line);
+    padding:8px 14px;border-radius:10px;text-decoration:none;
+    transition:background .2s ease, border-color .2s ease;
+  }
+  .lnk:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.18);}
+  .lnk.primary{background:color-mix(in srgb, var(--pub) 18%, transparent);border-color:color-mix(in srgb, var(--pub) 40%, transparent);color:var(--pub);}
+  .lnk.pending{
+    color:var(--ink-soft);background:transparent;border-style:dashed;
+    cursor:default;pointer-events:none;
+  }
+
+  .book-soon{border-style:dashed;background:rgba(255,255,255,0.015);}
+  .cover-placeholder{
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(155deg, color-mix(in srgb, var(--pub) 22%, var(--card)), color-mix(in srgb, var(--pub) 6%, var(--card)));
+    border:1px dashed color-mix(in srgb, var(--pub) 45%, transparent);
+    box-shadow:none;
+  }
+  .cover-placeholder svg{width:34px;height:34px;stroke:var(--pub);opacity:.85;}
+  .badge-soon{
+    color:var(--ink-soft);background:transparent;border:1px dashed var(--line);
+  }
+
+  .series-head{margin-bottom:20px;}
+  .series-grid{display:flex;flex-wrap:wrap;gap:22px;}
+  .series-item{flex:1 1 150px;max-width:200px;display:flex;flex-direction:column;gap:10px;}
+  .series-cover{
+    width:100%;aspect-ratio:216/312;border-radius:9px;display:block;
+    box-shadow:0 10px 26px -10px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.08);
+  }
+  .series-item h3{margin:0;font-size:14.5px;font-weight:800;letter-spacing:-0.01em;line-height:1.35;}
+  .series-sub{margin:0;font-size:11.5px;color:var(--ink-soft);line-height:1.55;}
+  .series-item .badge{align-self:flex-start;}
+  .series-pending{opacity:.72;}
+  .series-item .links{margin-top:0;gap:8px;}
+  .series-item .lnk{padding:6px 12px;font-size:11.5px;}
+
+  footer{
+    margin-top:70px;padding-top:24px;border-top:1px solid var(--line);
+    font-size:12px;color:#5a5766;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  }
+
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:24px 0 38px}
+.toc-grid a{display:block;padding:14px 16px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:10px;font-size:14px}
+.toc-grid a:hover,.chapter-list a:hover{color:var(--pub)}
+.chapter{scroll-margin-top:24px}
+.chapter h2{margin-bottom:10px}
+.chapter-list{list-style:none;padding:0;margin:15px 0 0}
+.chapter-list li{border-top:1px solid var(--line)}
+.chapter-list a{display:block;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.55;padding:11px 4px}
+.count{color:var(--ink-soft);font-size:12px;font-weight:normal}
+</style></head><body><div class="wrap">
+<div class="back-row"><a class="back" href="publishing.html">← 출판 목록으로 돌아가기</a></div>
+<header class="hero"><div class="eyebrow">Original Writing</div><h1>나의 사랑하는 생활</h1><p class="sub">박종호 · 다시 틈사이로 1, 2<br>수록 글을 책의 구성 순서에 맞춰 정리했습니다. 제목을 선택하면 브런치 아카이브 원문을 읽을 수 있습니다.</p></header>
+<h2>목차</h2><nav class="toc-grid" aria-label="권별 목차"><a href="#mypicturedairy">01. 하루 그림 일기 <span class="count">(30편)</span></a>
+<a href="#mypicturedairy2">02. 하루 그림 일기 2 <span class="count">(30편)</span></a>
+<a href="#momochihama">03. 라이프 인 모모치하마 <span class="count">(20편)</span></a>
+<a href="#myhawaii">04. 우리가 가자 하와이 <span class="count">(23편)</span></a>
+<a href="#ohashi">05. 오하시 욘쵸메 <span class="count">(10편)</span></a>
+<a href="#tium">06. 잠재의식을 이용한 실행 훈련 <span class="count">(10편)</span></a>
+<a href="#v-meditation">07. 열흘 간의 명상 <span class="count">(15편)</span></a>
+<a href="#grit2success">08. 사업, 일단 시작하고 봅시다. <span class="count">(10편)</span></a>
+<a href="#sosohan">09. 소소소, 작고 사고하고 가끔 웃긴 <span class="count">(10편)</span></a>
+<a href="#beautifuldays">10. 명품떡볶이 <span class="count">(20편)</span></a></nav>
+<div class="books"><section class="book chapter" id="mypicturedairy"><h2>01. 하루 그림 일기</h2><a class="lnk primary" href="https://dec16pjh.github.io/brunch-archive/brunchbook/mypicturedairy/" target="_blank" rel="noopener">전체 원문 보기 →</a><ol class="chapter-list"><li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy/01/" target="_blank" rel="noopener">01. d0</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy/02/" target="_blank" rel="noopener">02. d1</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy/03/" target="_blank" rel="noopener">03. d2</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy/04/" target="_blank" rel="noopener">04. d3</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy/05/" target="_blank" rel="noopener">05. d4</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy/06/" target="_blank" rel="noopener">06. d5</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy/07/" target="_blank" rel="noopener">07. d5</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy/08/" target="_blank" rel="noopener">08. d6</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy/09/" target="_blank" rel="noopener">09. d7</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy/10/" target="_blank" rel="noopener">10. d8</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy/11/" target="_blank" rel="noopener">11. d9</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy/12/" target="_blank" rel="noopener">12. d10</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy/13/" target="_blank" rel="noopener">13. d11</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy/14/" target="_blank" rel="noopener">14. d12</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy/15/" target="_blank" rel="noopener">15. d13</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy/16/" target="_blank" rel="noopener">16. d14</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy/17/" target="_blank" rel="noopener">17. d15</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy/18/" target="_blank" rel="noopener">18. d16</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy/19/" target="_blank" rel="noopener">19. d17</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy/20/" target="_blank" rel="noopener">20. d18</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy/21/" target="_blank" rel="noopener">21. d19</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy/22/" target="_blank" rel="noopener">22. d20</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy/23/" target="_blank" rel="noopener">23. d21</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy/24/" target="_blank" rel="noopener">24. d22</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy/25/" target="_blank" rel="noopener">25. d23</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy/26/" target="_blank" rel="noopener">26. d24</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy/27/" target="_blank" rel="noopener">27. d25</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy/28/" target="_blank" rel="noopener">28. d26</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy/29/" target="_blank" rel="noopener">29. d27</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy/30/" target="_blank" rel="noopener">30. d28</a></li></ol></section>
+<section class="book chapter" id="mypicturedairy2"><h2>02. 하루 그림 일기 2</h2><a class="lnk primary" href="https://dec16pjh.github.io/brunch-archive/brunchbook/mypicturedairy2/" target="_blank" rel="noopener">전체 원문 보기 →</a><ol class="chapter-list"><li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy2/01/" target="_blank" rel="noopener">01. d29</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy2/02/" target="_blank" rel="noopener">02. d30</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy2/03/" target="_blank" rel="noopener">03. d31</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy2/04/" target="_blank" rel="noopener">04. d32</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy2/05/" target="_blank" rel="noopener">05. d33</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy2/06/" target="_blank" rel="noopener">06. d34</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy2/07/" target="_blank" rel="noopener">07. d35</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy2/08/" target="_blank" rel="noopener">08. d36</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy2/09/" target="_blank" rel="noopener">09. d37</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy2/10/" target="_blank" rel="noopener">10. d38</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy2/11/" target="_blank" rel="noopener">11. d39</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy2/12/" target="_blank" rel="noopener">12. d40</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy2/13/" target="_blank" rel="noopener">13. d41</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy2/14/" target="_blank" rel="noopener">14. d42</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy2/15/" target="_blank" rel="noopener">15. d43</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy2/16/" target="_blank" rel="noopener">16. d44</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy2/17/" target="_blank" rel="noopener">17. d45</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy2/18/" target="_blank" rel="noopener">18. d46</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy2/19/" target="_blank" rel="noopener">19. d47</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy2/20/" target="_blank" rel="noopener">20. d48</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy2/21/" target="_blank" rel="noopener">21. d49</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy2/22/" target="_blank" rel="noopener">22. d50</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy2/23/" target="_blank" rel="noopener">23. d51</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy2/24/" target="_blank" rel="noopener">24. d52</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy2/25/" target="_blank" rel="noopener">25. d53</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy2/26/" target="_blank" rel="noopener">26. d54</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy2/27/" target="_blank" rel="noopener">27. d55</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy2/28/" target="_blank" rel="noopener">28. d56</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy2/29/" target="_blank" rel="noopener">29. d57</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/mypicturedairy2/30/" target="_blank" rel="noopener">30. d58</a></li></ol></section>
+<section class="book chapter" id="momochihama"><h2>03. 라이프 인 모모치하마</h2><a class="lnk primary" href="https://dec16pjh.github.io/brunch-archive/brunchbook/momochihama/" target="_blank" rel="noopener">전체 원문 보기 →</a><ol class="chapter-list"><li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/momochihama/01/" target="_blank" rel="noopener">01. 팬데믹의 시작, 그 때의 기록</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/momochihama/02/" target="_blank" rel="noopener">02. 눈 먼 자들의 도시</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/momochihama/03/" target="_blank" rel="noopener">03. 먹거리 걱정</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/momochihama/04/" target="_blank" rel="noopener">04. 코로나가 앗아간 일본 게그계의 전설</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/momochihama/05/" target="_blank" rel="noopener">05. 아침 산책에서</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/momochihama/06/" target="_blank" rel="noopener">06. 경양식 레스토랑 치토 이야기</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/momochihama/07/" target="_blank" rel="noopener">07. 오자와 세이지의 기억</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/momochihama/08/" target="_blank" rel="noopener">08. 종이 신문을 읽습니다.</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/momochihama/09/" target="_blank" rel="noopener">09. 맛있는 커피를 내리려면</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/momochihama/10/" target="_blank" rel="noopener">10. 책을 꼭 쌓아 놓고 읽어야 하는 이유</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/momochihama/11/" target="_blank" rel="noopener">11. 봄이 오다</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/momochihama/12/" target="_blank" rel="noopener">12. 연애사요약(戀愛史要約)</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/momochihama/13/" target="_blank" rel="noopener">13. 심심함에 관하여</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/momochihama/14/" target="_blank" rel="noopener">14. 일본인들의 &quot;계속하는 힘&quot;</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/momochihama/15/" target="_blank" rel="noopener">15. 일본의 오래된 기업들</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/momochihama/16/" target="_blank" rel="noopener">16. 인스턴트 라면의 시작, 만푸쿠</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/momochihama/17/" target="_blank" rel="noopener">17. 일본 위스키 간략사</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/momochihama/18/" target="_blank" rel="noopener">18. 일본 맥주 간략사</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/momochihama/19/" target="_blank" rel="noopener">19. 동일본대지진, 9년 후</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/momochihama/20/" target="_blank" rel="noopener">20. 우동MAP in Fukuoka</a></li></ol></section>
+<section class="book chapter" id="myhawaii"><h2>04. 우리가 가자 하와이</h2><a class="lnk primary" href="https://dec16pjh.github.io/brunch-archive/brunchbook/myhawaii/" target="_blank" rel="noopener">전체 원문 보기 →</a><ol class="chapter-list"><li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/myhawaii/01/" target="_blank" rel="noopener">01. 여행을 떠나며</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/myhawaii/02/" target="_blank" rel="noopener">02. Day 1 토랜스에 돌아오다</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/myhawaii/03/" target="_blank" rel="noopener">03. Day 2 에너하임 디즈니랜드</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/myhawaii/04/" target="_blank" rel="noopener">04. Day 3 추억을 따라서</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/myhawaii/05/" target="_blank" rel="noopener">05. Day 4 쏠뱅 &amp; 피스모비치</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/myhawaii/06/" target="_blank" rel="noopener">06. Day 5 까멜 바이 더 씨</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/myhawaii/07/" target="_blank" rel="noopener">07. Day 6 쎄븐틴 마일즈 드라이브</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/myhawaii/08/" target="_blank" rel="noopener">08. Day 7 센프란시스코 피어 39 &amp; 소살리토</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/myhawaii/09/" target="_blank" rel="noopener">09. Day 1 키헤이 아카히</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/myhawaii/10/" target="_blank" rel="noopener">10. Day 2 키헤이 해변의 무지개</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/myhawaii/11/" target="_blank" rel="noopener">11. Day 3 할레아카라</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/myhawaii/12/" target="_blank" rel="noopener">12. Day 4, Happy Birthday, Subin!</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/myhawaii/13/" target="_blank" rel="noopener">13. Day 5 라하이나, 반얀 코트</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/myhawaii/14/" target="_blank" rel="noopener">14. Day 6 수염 기르기</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/myhawaii/15/" target="_blank" rel="noopener">15. Day 7 마케나 비치</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/myhawaii/16/" target="_blank" rel="noopener">16. Day 8 하나(Hana)로 가는 길</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/myhawaii/17/" target="_blank" rel="noopener">17. Day 9 라하이나</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/myhawaii/18/" target="_blank" rel="noopener">18. Day 10 하와이다운 삶</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/myhawaii/19/" target="_blank" rel="noopener">19. Day 11 아틀란티스 서브마린</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/myhawaii/20/" target="_blank" rel="noopener">20. Day 12 마우이의 마지막 석양</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/myhawaii/21/" target="_blank" rel="noopener">21. Day 13 와이키키</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/myhawaii/22/" target="_blank" rel="noopener">22. Day 14 안녕 하와이</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/myhawaii/23/" target="_blank" rel="noopener">23. 여행을 마치며</a></li></ol></section>
+<section class="book chapter" id="ohashi"><h2>05. 오하시 욘쵸메</h2><a class="lnk primary" href="https://dec16pjh.github.io/brunch-archive/brunchbook/ohashi/" target="_blank" rel="noopener">전체 원문 보기 →</a><ol class="chapter-list"><li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/ohashi/01/" target="_blank" rel="noopener">01. 심심함에 관하여</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/ohashi/02/" target="_blank" rel="noopener">02. 후쿠오카 오하시</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/ohashi/03/" target="_blank" rel="noopener">03. 오타쿠의 나라, 일본</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/ohashi/04/" target="_blank" rel="noopener">04. 글쓰기의 잔기술</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/ohashi/05/" target="_blank" rel="noopener">05. 내가 부자가 된다면</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/ohashi/06/" target="_blank" rel="noopener">06. 식육세(食肉稅)와 가짜 고기</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/ohashi/07/" target="_blank" rel="noopener">07. 정현종의 詩,&lt;섬&gt;을 읽으며</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/ohashi/08/" target="_blank" rel="noopener">08. 테스형을 위한 변명</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/ohashi/09/" target="_blank" rel="noopener">09. 글쓰기는 어려워</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/ohashi/10/" target="_blank" rel="noopener">10. 지금의 나를 잡아두고 싶은 글쓰기</a></li></ol></section>
+<section class="book chapter" id="tium"><h2>06. 잠재의식을 이용한 실행 훈련</h2><a class="lnk primary" href="https://dec16pjh.github.io/brunch-archive/brunchbook/tium/" target="_blank" rel="noopener">전체 원문 보기 →</a><ol class="chapter-list"><li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/tium/01/" target="_blank" rel="noopener">01. I. 들어가며 : 이 글에 관하여</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/tium/02/" target="_blank" rel="noopener">02. II. 시작을 위하여 1. 정체된 시기</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/tium/03/" target="_blank" rel="noopener">03. II.2. 몰입</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/tium/04/" target="_blank" rel="noopener">04. II.3. 독서: 방법을 찾으면 답이 보인다.</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/tium/05/" target="_blank" rel="noopener">05. II.4. 선택의 문제</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/tium/06/" target="_blank" rel="noopener">06. III.1. 확신 : 실패에 대한 두려움을 넘어서기</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/tium/07/" target="_blank" rel="noopener">07. III.2. 수행 : 귀찮음 넘어서기</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/tium/08/" target="_blank" rel="noopener">08. III.3. 긍정 : 비용에 대한 부담 넘어서기</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/tium/09/" target="_blank" rel="noopener">09. III.4. 부자는 모두(both)를 생각한다.</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/tium/10/" target="_blank" rel="noopener">10. IV. 유용하다고 생각했던 방법들</a></li></ol></section>
+<section class="book chapter" id="v-meditation"><h2>07. 열흘 간의 명상</h2><a class="lnk primary" href="https://dec16pjh.github.io/brunch-archive/brunchbook/v-meditation/" target="_blank" rel="noopener">전체 원문 보기 →</a><ol class="chapter-list"><li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/v-meditation/01/" target="_blank" rel="noopener">01. 담마디카 명상 센터</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/v-meditation/02/" target="_blank" rel="noopener">02. 명상 센터의 생활</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/v-meditation/03/" target="_blank" rel="noopener">03. 자리가 바뀐다고 사람이 바뀌는 것은 아니다.</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/v-meditation/04/" target="_blank" rel="noopener">04. 그저 선풍기, 그 놈 때문에</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/v-meditation/05/" target="_blank" rel="noopener">05. 무료함, 그리움, 보고 싶음</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/v-meditation/06/" target="_blank" rel="noopener">06. 명상? 몸, 몸, 몸.</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/v-meditation/07/" target="_blank" rel="noopener">07. 명상실에 나타난 바퀴벌레</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/v-meditation/08/" target="_blank" rel="noopener">08. 오이, 우메보시, 나또</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/v-meditation/09/" target="_blank" rel="noopener">09. 네팔에서 온 친구들</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/v-meditation/10/" target="_blank" rel="noopener">10. 명상(冥想) 오타쿠들</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/v-meditation/11/" target="_blank" rel="noopener">11. 명상 중 떠오른 망상들, 회상&amp;</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/v-meditation/12/" target="_blank" rel="noopener">12. 명상 센터를 마치고</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/v-meditation/13/" target="_blank" rel="noopener">13. 내가 이해한 명상</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/v-meditation/14/" target="_blank" rel="noopener">14. #사족(蛇足):1)인터스텔라</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/v-meditation/15/" target="_blank" rel="noopener">15. #사족(蛇足):2)명상의 인연</a></li></ol></section>
+<section class="book chapter" id="grit2success"><h2>08. 사업, 일단 시작하고 봅시다.</h2><a class="lnk primary" href="https://dec16pjh.github.io/brunch-archive/brunchbook/grit2success/" target="_blank" rel="noopener">전체 원문 보기 →</a><ol class="chapter-list"><li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/grit2success/01/" target="_blank" rel="noopener">01. 내가 하고 싶은 이야기</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/grit2success/02/" target="_blank" rel="noopener">02. 시작은 질적인 변화를 만든다.</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/grit2success/03/" target="_blank" rel="noopener">03. 이제 그만 망설임을 끝내자</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/grit2success/04/" target="_blank" rel="noopener">04. 그래서 무엇을 하려고?</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/grit2success/05/" target="_blank" rel="noopener">05. 영화의 첫 장면이 장르를 규정하지는 않는다.</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/grit2success/06/" target="_blank" rel="noopener">06. 두드려라 열릴 것이니</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/grit2success/07/" target="_blank" rel="noopener">07. 답을 찾는 몰입의 기술</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/grit2success/08/" target="_blank" rel="noopener">08. 즐기는 자를 이기지 못한다.</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/grit2success/09/" target="_blank" rel="noopener">09. 100.000% 의 확신</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/grit2success/10/" target="_blank" rel="noopener">10. 멈추지 않으면 이루지 못할 일이 없다</a></li></ol></section>
+<section class="book chapter" id="sosohan"><h2>09. 소소소, 작고 사고하고 가끔 웃긴</h2><a class="lnk primary" href="https://dec16pjh.github.io/brunch-archive/brunchbook/sosohan/" target="_blank" rel="noopener">전체 원문 보기 →</a><ol class="chapter-list"><li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/sosohan/01/" target="_blank" rel="noopener">01. 오래된 사진을 꺼내어 보며</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/sosohan/02/" target="_blank" rel="noopener">02. 라이프오브파이(Life of Pi)</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/sosohan/03/" target="_blank" rel="noopener">03. 완도 출장 보고서</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/sosohan/04/" target="_blank" rel="noopener">04. 돌담사진관 돌담이</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/sosohan/05/" target="_blank" rel="noopener">05. 앓던 이</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/sosohan/06/" target="_blank" rel="noopener">06. 맛있는 커피를 내리려면</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/sosohan/07/" target="_blank" rel="noopener">07. 글쓰기의 잔기술</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/sosohan/08/" target="_blank" rel="noopener">08. 무라카미씨 이야기</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/sosohan/09/" target="_blank" rel="noopener">09. 남편의 부트캠프 도전기</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/sosohan/10/" target="_blank" rel="noopener">10. 연애사요약(戀愛史要約)</a></li></ol></section>
+<section class="book chapter" id="beautifuldays"><h2>10. 명품떡볶이</h2><a class="lnk primary" href="https://dec16pjh.github.io/brunch-archive/brunchbook/beautifuldays/" target="_blank" rel="noopener">전체 원문 보기 →</a><ol class="chapter-list"><li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/beautifuldays/01/" target="_blank" rel="noopener">01. 명품떡볶이</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/beautifuldays/02/" target="_blank" rel="noopener">02. 창덕치킨호프 since 1987</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/beautifuldays/03/" target="_blank" rel="noopener">03. 짜장면 예찬</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/beautifuldays/04/" target="_blank" rel="noopener">04. 음악이 흐르는 동네</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/beautifuldays/05/" target="_blank" rel="noopener">05. OB낙원 호프</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/beautifuldays/06/" target="_blank" rel="noopener">06. 나는 왜 쓰는가?</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/beautifuldays/07/" target="_blank" rel="noopener">07. 경지에 오르는 삶의 자세</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/beautifuldays/08/" target="_blank" rel="noopener">08. 글쓰기의 자세</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/beautifuldays/09/" target="_blank" rel="noopener">09. 법정 스님의 추억</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/beautifuldays/10/" target="_blank" rel="noopener">10. 모나리자를 훔친 사나이</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/beautifuldays/11/" target="_blank" rel="noopener">11. 3yo와 4yo #저요?</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/beautifuldays/12/" target="_blank" rel="noopener">12. 김수한무</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/beautifuldays/13/" target="_blank" rel="noopener">13. F가 T에게 보내는 감사</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/beautifuldays/14/" target="_blank" rel="noopener">14. &lt;작별하지 않는다&gt;</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/beautifuldays/15/" target="_blank" rel="noopener">15. 인공지능, 새로운 희망 혹은 공포</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/beautifuldays/16/" target="_blank" rel="noopener">16. 바퀴벌레</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/beautifuldays/17/" target="_blank" rel="noopener">17. 시간 도둑</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/beautifuldays/18/" target="_blank" rel="noopener">18. 손님</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/beautifuldays/19/" target="_blank" rel="noopener">19. 안녕, 쿠쿠!</a></li>
+<li><a href="https://dec16pjh.github.io/brunch-archive/brunchbooks/beautifuldays/20/" target="_blank" rel="noopener">20. 돌담이 이야기</a></li></ol></section></div>
+<footer><span>© 2026 John Park</span><a class="back" href="publishing.html">출판 목록</a></footer></div></body></html>
