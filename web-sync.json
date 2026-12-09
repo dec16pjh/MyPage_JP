@@ -194,11 +194,13 @@
   },
   {
    "category": "Publishing",
-   "title": "2026년 에세이 99 · 51–99편",
+   "title": "2026년 에세이99 (51~99편)",
    "description": "「어느 아침, 바람이 분다.」부터 「Hug」까지, 박종호의 에세이 49편",
    "href": "https://park-essay51-99.freeist.chatgpt.site/",
    "label": "ESSAY 99\n51–99",
-   "web": true
+   "web": true,
+   "image": "https://dec16pjh.github.io/MyPage_JP/assets/publishing/covers/essay51-99.svg",
+   "size": "portrait"
   },
   {
    "category": "Website",
